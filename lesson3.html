@@ -39,16 +39,13 @@
             <div class="exercise-select">
                 <select id="exerciseSelect">
                     <option value="">연습할 본문 구간을 선택하세요</option>
-                    <option value="paragraph1">본문 1 · 바이러스와 인류 (4문장)</option>
-                    <option value="paragraph2">본문 2 · 바이러스의 전파 (8문장)</option>
-                    <option value="paragraph3">본문 3 · Keepers of the Earth · 개체 수 조절 (8문장)</option>
-                    <option value="paragraph4">본문 4 · 산소 공급 (5문장)</option>
-                    <option value="paragraph5">본문 5 · 곤충과 생태계 (5문장)</option>
-                    <option value="paragraph6">본문 6 · Helpers of Evolution · 진화 (4문장)</option>
-                    <option value="paragraph7">본문 7 · 태반의 발달 (6문장)</option>
-                    <option value="paragraph8">본문 8 · Means for Cures · 유전자 치료 (8문장)</option>
-                    <option value="paragraph9">본문 9 · 암 치료 연구 (4문장)</option>
-                    <option value="paragraph10">본문 10 · 바이러스 다양성 (3문장)</option>
+                    <option value="part1">Part 1 · 바이러스와 인류 (4문장)</option>
+                    <option value="part2">Part 2 · 바이러스의 전파 (8문장)</option>
+                    <option value="part3">Part 3 · 개체 수 조절 (8문장)</option>
+                    <option value="part4">Part 4 · 산소 공급과 생태계 (10문장)</option>
+                    <option value="part5">Part 5 · 진화와 태반 발달 (10문장)</option>
+                    <option value="part6">Part 6 · 유전자 치료 (8문장)</option>
+                    <option value="part7">Part 7 · 암 치료와 바이러스 다양성 (7문장)</option>
                 </select>
             </div>
 
@@ -156,6 +153,17 @@
             ]
         };
 
+        // 원문 문단과 순서를 그대로 유지하며 7개 연습 파트로 구성합니다.
+        const parts = {
+            part1: [...exercises.paragraph1],
+            part2: [...exercises.paragraph2],
+            part3: [...exercises.paragraph3],
+            part4: [...exercises.paragraph4, ...exercises.paragraph5],
+            part5: [...exercises.paragraph6, ...exercises.paragraph7],
+            part6: [...exercises.paragraph8],
+            part7: [...exercises.paragraph9, ...exercises.paragraph10]
+        };
+
         let currentExercise = [];
         let correctOrder = [];
         let userOrder = [];
@@ -182,7 +190,7 @@
         resetBtn.addEventListener('click', resetExercise);
 
         function loadExercise(exerciseKey) {
-            currentExercise = [...exercises[exerciseKey]];
+            currentExercise = [...parts[exerciseKey]];
             correctOrder = [...currentExercise];
             userOrder = [];
             selectedSentence = null;
