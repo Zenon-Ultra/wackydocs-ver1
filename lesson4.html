@@ -39,15 +39,13 @@
             <div class="exercise-select">
                 <select id="exerciseSelect">
                     <option value="">연습할 본문 구간을 선택하세요</option>
-                    <option value="paragraph1">본문 1 · 실비아 얼 소개 (4문장)</option>
-                    <option value="paragraph2">본문 2 · 어린 시절과 첫 잠수 (9문장)</option>
-                    <option value="paragraph3">본문 3 · 텍타이트 프로젝트 (9문장)</option>
-                    <option value="paragraph4">본문 4 · 하와이 심해 잠수 (10문장)</option>
-                    <option value="paragraph5">본문 5 · NOAA와 해양 보전 활동 (6문장)</option>
-                    <option value="paragraph6">본문 6 · 해양 보호 활동과 미션 블루 (6문장)</option>
-                    <option value="paragraph7">본문 7 · 미션 블루의 성과와 목표 (3문장)</option>
-                    <option value="paragraph8">본문 8 · 해양 생태계의 변화와 희망 (8문장)</option>
-                    <option value="paragraph9">본문 9 · 실비아 얼이 남긴 영향 (2문장)</option>
+                    <option value="part1">Part 1 · 실비아 얼 소개 (4문장)</option>
+                    <option value="part2">Part 2 · 어린 시절과 첫 잠수 (9문장)</option>
+                    <option value="part3">Part 3 · 텍타이트 프로젝트 (9문장)</option>
+                    <option value="part4">Part 4 · 하와이 심해 잠수 (10문장)</option>
+                    <option value="part5">Part 5 · NOAA와 해양 보전 활동 (6문장)</option>
+                    <option value="part6">Part 6 · 미션 블루의 활동과 성과 (9문장)</option>
+                    <option value="part7">Part 7 · 해양 생태계의 변화와 실비아 얼의 영향 (10문장)</option>
                 </select>
             </div>
 
@@ -155,6 +153,17 @@
             ]
         };
 
+        // 원문 문단과 순서를 그대로 유지하며 7개 연습 파트로 구성합니다.
+        const parts = {
+            part1: [...exercises.paragraph1],
+            part2: [...exercises.paragraph2],
+            part3: [...exercises.paragraph3],
+            part4: [...exercises.paragraph4],
+            part5: [...exercises.paragraph5],
+            part6: [...exercises.paragraph6, ...exercises.paragraph7],
+            part7: [...exercises.paragraph8, ...exercises.paragraph9]
+        };
+
         let currentExercise = [];
         let correctOrder = [];
         let userOrder = [];
@@ -181,7 +190,7 @@
         resetBtn.addEventListener('click', resetExercise);
 
         function loadExercise(exerciseKey) {
-            currentExercise = [...exercises[exerciseKey]];
+            currentExercise = [...parts[exerciseKey]];
             correctOrder = [...currentExercise];
             userOrder = [];
             selectedSentence = null;
