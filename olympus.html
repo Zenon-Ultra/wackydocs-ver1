@@ -52,12 +52,17 @@
                 <button class="btn" id="shuffleBtn" disabled>다시 섞기</button>
                 <button class="btn" id="checkBtn" disabled>정답 확인</button>
                 <button class="btn" id="resetBtn" disabled>초기화</button>
+                <button type="button" class="btn" id="hintBtn" aria-controls="firstSentenceHint" aria-expanded="false" disabled>첫 문장 힌트</button>
             </div>
 
             <div class="score-display" id="scoreDisplay" style="display: none;">
                 점수: <span id="score">0</span>/100
             </div>
 
+            <div class="first-sentence-hint" id="firstSentenceHint" aria-live="polite" hidden>
+                <strong>첫 문장 힌트</strong>
+                <p id="hintSentence"></p>
+            </div>
             <div class="feedback" id="feedback"></div>
 
             <div class="exercise-area" id="exerciseArea" style="display: none;">
@@ -149,6 +154,9 @@
         const scoreDisplay = document.getElementById('scoreDisplay');
         const scoreElement = document.getElementById('score');
         const feedback = document.getElementById('feedback');
+        const hintBtn = document.getElementById('hintBtn');
+        const firstSentenceHint = document.getElementById('firstSentenceHint');
+        const hintSentence = document.getElementById('hintSentence');
 
         exerciseSelect.addEventListener('change', function() {
             const selectedExercise = this.value;
@@ -169,6 +177,28 @@
         shuffleBtn.addEventListener('click', shuffleSentences);
         checkBtn.addEventListener('click', checkAnswer);
         resetBtn.addEventListener('click', resetExercise);
+        hintBtn.addEventListener('click', toggleFirstSentenceHint);
+        exerciseSelect.addEventListener('change', resetFirstSentenceHint);
+
+        function resetFirstSentenceHint() {
+            firstSentenceHint.hidden = true;
+            hintSentence.textContent = '';
+            hintBtn.textContent = '첫 문장 힌트';
+            hintBtn.setAttribute('aria-expanded', 'false');
+            hintBtn.disabled = !exerciseSelect.value || correctOrder.length === 0;
+        }
+
+        function toggleFirstSentenceHint() {
+            if (!exerciseSelect.value || !correctOrder.length) return;
+            if (!firstSentenceHint.hidden) {
+                resetFirstSentenceHint();
+                return;
+            }
+            hintSentence.textContent = correctOrder[0];
+            firstSentenceHint.hidden = false;
+            hintBtn.textContent = '힌트 숨기기';
+            hintBtn.setAttribute('aria-expanded', 'true');
+        }
 
         function loadExercise(exerciseKey) {
             // Part 2의 첫 항목은 원문 번호 8번부터 표시합니다.
@@ -187,6 +217,7 @@
         }
 
         function shuffleSentences() {
+            resetFirstSentenceHint();
             const shuffled = [...currentExercise];
             for (let i = shuffled.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
