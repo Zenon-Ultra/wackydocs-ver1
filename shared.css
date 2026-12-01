@@ -829,3 +829,26 @@ select#exerciseSelect:focus {
         opacity: 0.88;
     }
 }
+
+/* Optional first-sentence hint */
+#hintBtn {
+    background: var(--accent-light, #eef2ff);
+    color: var(--accent, #4f46e5);
+    border: 1px solid var(--accent, #4f46e5);
+}
+#hintBtn:hover:not(:disabled) {
+    box-shadow: 0 3px 12px var(--accent-subtle, rgba(79,70,229,.15));
+}
+.first-sentence-hint {
+    margin: 0 auto 18px;
+    padding: 14px 18px;
+    max-width: 740px;
+    border: 1px solid var(--accent, #4f46e5);
+    border-radius: var(--radius-md, 10px);
+    background: var(--accent-light, #eef2ff);
+    color: var(--accent, #4f46e5);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.first-sentence-hint[hidden] { display: none !important; }
+.first-sentence-hint p { margin: 6px 0 0; font-weight: 500; }
